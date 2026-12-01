@@ -3,806 +3,277 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build It In: Privacy Engineering over Lunch (interactive)</title>
+<title>Privacy Enhancing Technologies: A Practical Guide for Privacy Professionals</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400..700&family=Public+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap">
 <style>
+section { box-sizing: border-box; padding: 128px; background: #F7F5F0; color: #3A4658; font-family: 'Inter', Arial, sans-serif; display: flex; flex-direction: column; }
+h1 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 96px; line-height: 1.05; color: #14213D; margin: 0; }
+h2 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 64px; line-height: 1.1; color: #14213D; margin: 0 0 56px; }
+h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.2; color: #14213D; margin: 0 0 20px; }
+p { font-size: 30px; line-height: 1.4; margin: 0; }
+ul { margin: 0; padding-left: 32px; }
+li { font-size: 28px; line-height: 1.4; margin: 0 0 14px; }
+.eyebrow { font-size: 24px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1C6F69; margin: 0 0 20px; }
+.tag { font-size: 24px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #1C6F69; margin: 0 0 16px; }
 
-html,body{margin:0;height:100%;background:#0F1226;overflow:hidden;font-family:'Public Sans',Arial,sans-serif;-webkit-text-size-adjust:100%}
-#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
-#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden}
+.dark { background: #14213D; color: #C9D3E3; }
+.dark h1, .dark h2, .dark h3 { color: #F7F5F0; }
+.dark .eyebrow, .dark .tag { color: #7FD1C7; }
+.alt { background: #E9EEF0; }
+.accent { background: #F2B544; color: #14213D; justify-content: center; }
+.accent .eyebrow { color: #14213D; }
 
-:root {
-  --ink: #1B1F3B;
-  --ink-2: #272C55;
-  --paper: #F7F5EF;
-  --paper-2: #EDE9DD;
-  --card-l: #FFFDF8;
-  --amber: #1B1F3B;
-  --amber-deep: #1B1F3B;
-  --teal: #1F6F6F;
-  --teal-soft: #8FD0D0;
-  --body-l: #4A4E69;
-  --body-d: #C9CCE0;
-  --line-l: #D8D3C4;
-  --line-d: #3B4170;
-}
-
-section {
-  padding: 128px;
-  font-family: 'Public Sans', Arial, sans-serif;
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-}
-
-.light { background: var(--paper); }
-.light2 { background: var(--paper-2); }
-.dark { background: var(--ink); color: var(--paper); }
-.accent { background: var(--ink); color: var(--paper); }
-
-h1, h2, h3 {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  margin: 0;
-  line-height: 1.05;
-  color: var(--ink);
-}
-.dark h1, .dark h2, .dark h3 { color: var(--paper); }
-h1 { font-size: 120px; font-weight: 700; }
-h2 { font-size: 72px; font-weight: 600; }
-h3 { font-size: 44px; font-weight: 600; }
-
-p {
-  font-size: 32px;
-  line-height: 1.35;
-  margin: 0;
-  color: var(--body-l);
-}
-.dark p { color: var(--body-d); }
-.accent p { color: var(--ink); }
-.small { font-size: 24px; line-height: 1.35; }
-.statement { font-size: 44px; line-height: 1.25; color: var(--ink); }
-.dark .statement { color: var(--paper); }
-.quote { font-size: 44px; line-height: 1.25; color: var(--ink); font-style: italic; }
-.dark .quote { color: var(--paper); }
-
-.head { display: flex; flex-direction: column; gap: 12px; }
-.eyebrow {
-  font-size: 24px;
-  line-height: 1.1;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: var(--teal);
-}
-.dark .eyebrow { color: var(--teal-soft); }
-.accent .eyebrow { color: var(--ink); }
+.cover { justify-content: flex-end; }
+.cover .sub { font-size: 40px; line-height: 1.3; color: #C9D3E3; margin: 32px 0 56px; width: 1300px; }
+.cover .by { font-size: 28px; color: #7FD1C7; }
 
 .cards { display: flex; gap: 32px; }
-.card {
-  flex: 1;
-  background: var(--card-l);
-  border: 2px solid var(--line-l);
-  border-radius: 16px;
-  padding: 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-.dark .card { background: var(--ink-2); border-color: var(--line-d); }
-.accent .card { background: var(--paper); border-color: var(--amber-deep); }
-.card-teal { border-left: 12px solid var(--teal); }
-.card-amber { border-left: 12px solid var(--amber); }
-.label { font-weight: 700; color: var(--ink); }
-.dark .label { color: var(--paper); }
-.tag { font-size: 24px; font-weight: 700; color: var(--teal); letter-spacing: 0.06em; text-transform: uppercase; }
-.dark .tag { color: var(--teal-soft); }
+.card { flex: 1; background: #FFFDF9; border-top: 6px solid #1C6F69; border-radius: 12px; padding: 40px 40px 26px; }
+.alt .card { background: #FBFBF8; }
+.dark .card { background: #1F2E50; border-top-color: #7FD1C7; }
+.dark .card li, .dark .card p { color: #C9D3E3; }
+.card.caution { border-top-color: #D98E04; }
+.card.caution .tag { color: #8A5A00; }
+.card .members { font-size: 26px; line-height: 1.45; color: #14213D; margin: 0 0 18px; }
+.card .ask { font-size: 24px; color: #3A4658; font-style: italic; }
 
-.num {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 120px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-}
-.dark .num { color: var(--teal-soft); }
-.num-mid {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 72px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--amber-deep);
-}
+.agenda { display: flex; flex-direction: column; gap: 48px; }
+.row { display: flex; gap: 48px; align-items: baseline; }
+.num { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 96px; font-weight: 600; color: #1C6F69; width: 110px; line-height: 1; }
+.row h3 { font-size: 44px; margin: 0 0 8px; }
+.row p { font-size: 28px; }
 
-.options { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.opt {
-  display: flex;
-  gap: 24px;
-  align-items: center;
-  border: 2px solid var(--line-l);
-  border-radius: 16px;
-  padding: 24px 32px;
-  background: var(--card-l);
-}
-.dark .opt { background: var(--ink-2); border-color: var(--line-d); }
-.accent .opt { background: var(--paper); border-color: var(--amber-deep); }
-.key {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1;
-  color: var(--teal);
-  width: 56px;
-}
-.dark .key { color: var(--teal-soft); }
-.accent .key { color: var(--amber-deep); }
-.txt { font-size: 32px; line-height: 1.35; color: var(--ink); }
-.dark .txt { color: var(--paper); }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; line-height: 1.25; color: #14213D; font-weight: 500; margin: 0 0 40px; }
+.note { font-size: 28px; color: #1C6F69; font-weight: 600; }
 
-.chips { display: flex; gap: 24px; }
-.chip {
-  border: 2px solid var(--line-l);
-  border-radius: 999px;
-  padding: 20px 36px;
-  background: var(--card-l);
-  font-size: 32px;
-  line-height: 1.1;
-  color: var(--ink);
-  font-weight: 600;
-}
-.dark .chip { background: var(--ink-2); border-color: var(--line-d); color: var(--paper); }
-.accent .chip { background: var(--paper); border-color: var(--amber-deep); }
+.pet { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; }
+.pet h2 { margin: 0 0 40px; }
+.plain { font-size: 34px; line-height: 1.4; color: #14213D; margin: 0 0 40px; }
+.analogy { background: #E3EFEE; border-radius: 12px; padding: 32px 40px; }
+.analogy p { font-size: 28px; }
+.stack { display: flex; flex-direction: column; gap: 32px; }
 
-.answer {
-  border-left: 12px solid var(--teal);
-  background: var(--paper-2);
-  border-radius: 0 16px 16px 0;
-  padding: 28px 36px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.dark .answer { background: var(--ink-2); border-left-color: var(--teal-soft); }
+.lede { font-size: 30px; margin: -24px 0 48px; color: #3A4658; width: 1500px; }
+.scale { display: flex; justify-content: space-between; font-size: 24px; font-weight: 600; color: #3A4658; margin: 0 0 12px; }
+.spectrum { display: flex; gap: 16px; margin: 0 0 48px; }
+.step { flex: 1; border-radius: 12px; padding: 28px 32px; }
+.step h3 { font-size: 32px; margin: 0 0 8px; }
+.step p { font-size: 24px; line-height: 1.35; }
+.s1 { background: #DCE9E8; }
+.s2 { background: #B5D6D2; }
+.s3 { background: #7DBAB3; }
+.s4 { background: #1C6F69; }
+.s4 h3, .s4 p { color: #F7F5F0; }
 
-.cols { display: flex; gap: 24px; align-items: center; }
-.col { flex: 1; display: flex; flex-direction: column; gap: 12px; }
-.arrow { display: flex; align-items: center; justify-content: center; width: 72px; }
+.dense h2 { margin-bottom: 32px; }
+.dense .spectrum { margin-bottom: 32px; }
 
-.steps { display: flex; gap: 24px; }
-.step {
-  flex: 1;
-  background: var(--card-l);
-  border: 2px solid var(--line-l);
-  border-radius: 16px;
-  padding: 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.step-n {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 72px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--amber-deep);
-}
+table { border-collapse: collapse; width: 100%; }
+th { font-size: 24px; font-weight: 600; text-align: left; color: #F7F5F0; background: #14213D; padding: 18px 20px; }
+td { font-size: 24px; line-height: 1.35; padding: 16px 20px; border-bottom: 2px solid #D5DCE0; color: #2E3A4F; }
+td.pname { font-weight: 600; color: #14213D; }
 
-.timeline { display: flex; gap: 16px; align-items: stretch; }
-.tl {
-  flex: 1;
-  background: var(--card-l);
-  border: 2px solid var(--line-l);
-  border-radius: 16px;
-  padding: 28px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.tl-now { border-color: var(--teal); background: var(--paper-2); }
-.tl-date {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 44px;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--ink);
-}
-.tl-old .tl-date { text-decoration: line-through; color: var(--body-l); }
+.statement { font-size: 84px; line-height: 1.1; margin: 0 0 56px; width: 1500px; }
+.accent ul li { font-size: 32px; color: #14213D; }
 
-.strip {
-  background: var(--paper-2);
-  border-radius: 16px;
-  padding: 24px 36px;
-}
-.dark .strip { background: var(--ink-2); }
-.accent .strip { background: var(--paper); }
+.flow { display: flex; gap: 24px; align-items: stretch; }
+.flow .card { padding: 36px 32px 20px; }
+.flow .card li { font-size: 26px; }
+.arrow { width: 40px; height: 40px; align-self: center; flex: none; }
 
-.spacer { flex: 1; }
+.takeaways { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin: 0 0 56px; }
+.takeaways .card p { font-size: 32px; line-height: 1.35; color: #F7F5F0; }
+.takeaways .card .num { font-size: 48px; color: #7FD1C7; width: auto; margin: 0 0 12px; }
+.qs { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; color: #F2B544; font-weight: 600; }
 
-.fragment { opacity: 0; }
-.fragment.visible { opacity: 1; }
+.qlist { display: flex; flex-direction: column; gap: 20px; }
+.qrow { display: flex; gap: 40px; align-items: center; background: #FFFDF9; border-radius: 12px; padding: 18px 32px; }
+.qrow .q { flex: 1; font-size: 30px; color: #14213D; }
+.answer { width: 620px; flex: none; border-left: 6px solid #1C6F69; padding: 6px 0 6px 28px; }
+.answer .verdict { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 600; color: #1C6F69; margin: 0 0 4px; }
+.answer .why { font-size: 24px; color: #3A4658; }
+.answer.no { border-left-color: #D98E04; }
+.answer.no .verdict { color: #8A5A00; }
+.hint { font-size: 24px; color: #3A4658; font-style: italic; margin: -16px 0 24px; }
+.dark .hint { color: #C9D3E3; }
+.card .what { font-size: 26px; line-height: 1.4; color: #14213D; margin: 0 0 18px; }
+.dark .card .what { color: #F7F5F0; }
 
-.rise { animation: rise 0.5s ease-out both; }
-.d1 { animation-delay: 0.1s; }
-.d2 { animation-delay: 0.25s; }
-.d3 { animation-delay: 0.4s; }
-.d4 { animation-delay: 0.55s; }
-@keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-}
+.fragment { opacity: 0; transform: translateY(16px); transition: opacity 0.4s ease-out, transform 0.4s ease-out; animation: none; }
+.fragment.visible { opacity: 1; transform: translateY(0); }
 
-/* Deck 2 additions */
-.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
-.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
-.tile {
-  background: var(--card-l);
-  border: 2px solid var(--line-l);
-  border-radius: 16px;
-  padding: 28px 32px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.dark .tile { background: var(--ink-2); border-color: var(--line-d); }
-.accent .tile { background: var(--paper); border-color: var(--amber-deep); }
-.tile-teal { border-top: 10px solid var(--teal); }
-.tile-amber { border-top: 10px solid var(--amber); }
-.dark .tile-teal { border-top-color: var(--teal-soft); }
-
-.ttable { width: 100%; border-collapse: collapse; }
-.ttable th {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 32px;
-  font-weight: 600;
-  text-align: left;
-  color: var(--ink);
-  padding: 16px 24px;
-  border-bottom: 3px solid var(--ink);
-}
-.ttable td {
-  font-size: 32px;
-  line-height: 1.35;
-  color: var(--ink);
-  padding: 14px 24px;
-  border-bottom: 2px solid var(--line-l);
-  vertical-align: top;
-}
-.ttable tr:nth-child(even) td { background: var(--card-l); }
-.ttable td.lead { font-weight: 700; }
-.ttable td.mid { color: var(--teal); font-weight: 700; }
-
-.flow { display: flex; gap: 16px; }
-.flow .tile { flex: 1; padding: 24px; }
-.flow-n {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 44px;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--amber-deep);
-}
-.dark .flow-n { color: var(--teal-soft); }
-
-.hl { display: flex; gap: 24px; align-items: flex-start; }
-.hl-date { width: 220px; flex: none; }
-.hl-body { flex: 1; display: flex; flex-direction: column; gap: 8px; }
-.hl-tag {
-  width: 430px;
-  flex: none;
-  border-left: 8px solid var(--teal-soft);
-  padding: 8px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.hl-list { display: flex; flex-direction: column; gap: 20px; }
-.hl + .hl { border-top: 2px solid var(--line-d); padding-top: 20px; }
-
-.venn { display: flex; gap: 0; align-items: stretch; }
-.venn .half { flex: 1; padding: 36px; border: 2px solid var(--line-l); background: var(--card-l); display: flex; flex-direction: column; gap: 12px; }
-.venn .half + .half { border-left: none; }
-.venn .mid { flex: 0 0 420px; padding: 36px; background: var(--paper-2); border: 2px solid var(--line-l); border-left: none; display: flex; flex-direction: column; gap: 12px; }
-
-.chip-sm { font-size: 24px; padding: 14px 26px; }
-.card-fit { flex: none; }
-
-/* exercise scene: scenario card + reactive map */
-.fragment.fade-out { opacity: 1; }
-.fragment.fade-out.visible { opacity: 0; }
-.scene { display: flex; gap: 32px; align-items: flex-start; }
-.scene .card { flex: 1; }
-.map { position: relative; width: 620px; height: 260px; flex: none; }
-.map > * { position: absolute; left: 0; top: 0; }
-.map .pin-text { font-size: 24px; line-height: 1.35; color: var(--body-d); margin: 0; }
-.map .stat {
-  font-size: 24px; line-height: 1.1; font-weight: 700; color: var(--ink);
-  background: var(--teal-soft); border-radius: 999px; padding: 10px 20px; width: auto; white-space: nowrap;
-}
-.map .notice {
-  font-size: 24px; line-height: 1.1; color: var(--paper); margin: 0; width: auto; white-space: nowrap;
-  border: 2px solid var(--teal-soft); border-radius: 999px; padding: 8px 14px;
-}
-.tile-head { display: flex; align-items: center; gap: 12px; }
-.tile-head svg { flex: none; }
-
-.big-q {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 72px;
-  font-weight: 600;
-  line-height: 1.1;
-  color: var(--ink);
-}
-.formula {
-  font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif;
-  font-size: 44px;
-  font-weight: 600;
-  color: var(--ink);
-  background: var(--paper);
-  border-radius: 16px;
-  padding: 20px 32px;
-}
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+.card, .step, .row, .analogy { animation: rise 0.5s ease-out both; }
+.card:nth-child(2), .step:nth-child(2), .row:nth-child(2) { animation-delay: 0.12s; }
+.card:nth-child(3), .step:nth-child(3), .row:nth-child(3) { animation-delay: 0.24s; }
+.card:nth-child(4), .step:nth-child(4) { animation-delay: 0.36s; }
+.card:nth-child(5) { animation-delay: 0.48s; }
+.card:nth-child(7) { animation-delay: 0.6s; }
+.fragment { animation: none; }
 
 
-#stage>section{display:none}
-#stage>section.active{display:flex}
-aside{display:none}
-.fragment{transition:opacity .35s ease}
-.clickable{cursor:pointer}
-.chip.clickable:hover{border-color:var(--teal)}
-.chip-hit{background:var(--teal)!important;border-color:var(--teal)!important;color:#F7F5EF!important}
-.chip-miss{opacity:.45;text-decoration:line-through}
-.hl.clickable:hover h3{text-decoration:underline}
-.tile.clickable:hover{border-color:var(--teal)}
-.tile.heard{background:#E6F3F2;border-color:var(--teal)}
-.heard-mark{display:none}
-.tile.heard .heard-mark{display:block}
-.score{font-size:24px;font-weight:700;color:var(--teal-soft);letter-spacing:.06em;text-transform:uppercase}
-
-/* presenter chrome */
-#bar{position:fixed;left:0;top:0;height:6px;background:#8FD0D0;width:0;transition:width .3s;z-index:20}
-#hud{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;background:rgba(27,31,59,.88);border:1px solid #3B4170;border-radius:999px;padding:6px 10px;z-index:20;opacity:.55;transition:opacity .2s;font-size:14px;color:#C9CCE0;white-space:nowrap}
-#hud:hover,#hud:focus-within{opacity:1}
-#hud button{background:transparent;border:1px solid transparent;color:#F7F5EF;font:inherit;padding:6px 10px;border-radius:999px;cursor:pointer}
-#hud button:hover{border-color:#8FD0D0}
-#hud .sep{width:1px;height:18px;background:#3B4170;margin:0 2px}
-#hud .count{padding:0 6px;font-variant-numeric:tabular-nums}
-#toast{position:fixed;left:50%;bottom:72px;transform:translateX(-50%);background:#1F6F6F;color:#F7F5EF;padding:12px 22px;border-radius:999px;font-size:16px;z-index:25;opacity:0;transition:opacity .25s;pointer-events:none;max-width:80vw;text-align:center}
-#toast.show{opacity:1}
-.panel{position:fixed;z-index:30;background:rgba(15,18,38,.96);color:#F7F5EF;border:1px solid #3B4170;display:none}
-.panel.open{display:block}
-#notes{right:0;top:0;bottom:0;width:min(440px,42vw);padding:22px 24px;overflow:auto;font-size:16px;line-height:1.5}
-#notes h4,#help h4,#counter h4{margin:0 0 10px;font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:600;font-size:20px;letter-spacing:.04em;color:#8FD0D0}
-#notes p{margin:0;color:#C9CCE0}
-#help{left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,90vw);padding:24px 28px;border-radius:16px;font-size:15px}
-#help table{border-collapse:collapse;width:100%}
-#help td{padding:5px 8px;border-bottom:1px solid #2A2F55;color:#C9CCE0}
-#help td:first-child{color:#F7F5EF;font-weight:700;width:40%}
-#counter{left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,90vw);padding:24px 28px;border-radius:16px;text-align:center}
-#counter .big{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-size:120px;font-weight:700;line-height:1;color:#F7F5EF;margin:8px 0 14px}
-#counter button{font:inherit;font-size:22px;background:#272C55;color:#F7F5EF;border:1px solid #3B4170;border-radius:12px;padding:10px 22px;margin:0 4px;cursor:pointer}
-#counter button:hover{border-color:#8FD0D0}
-#counter p{margin:0;color:#C9CCE0;font-size:14px}
-.panel .close{position:absolute;right:10px;top:8px;background:transparent;border:0;color:#C9CCE0;font-size:18px;cursor:pointer}
-@media (max-width:700px){#hud .label{display:none}}
+html,body{margin:0;height:100%;background:#0B1324;overflow:hidden}
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#stage>section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+#stage>section:not(.active){display:none}
+#stage aside{display:none}
+#bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:16px;align-items:center;justify-content:center;padding:10px;font:14px Inter,Arial,sans-serif;color:#C9D3E3;background:rgba(11,19,36,.85);opacity:0;transition:opacity .3s}
+body:hover #bar,#bar:focus-within{opacity:1}
+#bar button{font:inherit;color:#F7F5F0;background:#1F2E50;border:1px solid #33456E;border-radius:6px;padding:6px 12px;cursor:pointer}
+#progress{position:fixed;left:0;top:0;height:4px;background:#F2B544;transition:width .3s}
+#notes{position:fixed;right:16px;top:16px;width:420px;max-height:70vh;overflow:auto;background:#FBFBF8;color:#14213D;font:16px/1.5 Inter,Arial,sans-serif;padding:20px 24px;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.4);display:none}
+#notes.on{display:block}
+#notes h4{margin:0 0 8px;font:600 13px Inter,Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#1C6F69}
+@media print{#bar,#progress,#notes{display:none}#viewport{position:static;display:block}#stage{transform:none!important;box-shadow:none}#stage>section{position:relative;display:flex!important;page-break-after:always}.fragment{opacity:1!important;transform:none!important}@page{size:1920px 1080px;margin:0}}
 
 </style>
 </head>
 <body>
-<div id="bar"></div>
-<div id="stage">
-<section id="cover" class="dark" style="background:#1B1F3B;justify-content:center;align-items:center;text-align:center;gap:56px" data-transition="fade">
-<div class="rise">
-<svg aria-label="A shield carrying a gear with a keyhole, mirrored in a fading reflection" width="400" height="460" viewBox="0 0 400 460">
-<defs>
-<linearGradient id="shieldFill" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#8FD0D0"/>
-<stop offset="1" stop-color="#1F6F6F"/>
-</linearGradient>
-<linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
-<stop offset="0" stop-color="#F7F5EF" stop-opacity="0.34"/>
-<stop offset="1" stop-color="#F7F5EF" stop-opacity="0"/>
-</linearGradient>
-<linearGradient id="reflect" gradientUnits="userSpaceOnUse" x1="0" y1="346" x2="0" y2="446">
-<stop offset="0" stop-color="#8FD0D0" stop-opacity="0.32"/>
-<stop offset="1" stop-color="#8FD0D0" stop-opacity="0"/>
-</linearGradient>
-</defs>
-<path d="M110 596 Q110 608 122 608 H278 Q290 608 290 596 V475 C290 408 242 368 200 346 C158 368 110 408 110 475 Z" fill="url(#reflect)"/>
-<path d="M110 84 Q110 72 122 72 H278 Q290 72 290 84 V205 C290 272 242 312 200 334 C158 312 110 272 110 205 Z" fill="url(#shieldFill)" stroke="#F7F5EF" stroke-opacity="0.75" stroke-width="4" stroke-linejoin="round"/>
-<path d="M122 76 H270 C262 118 236 150 200 170 C164 150 138 118 122 76 Z" fill="url(#gloss)"/>
-<path d="M258.0 190.0 L257.9 192.9 L273.6 197.9 L271.6 208.9 L255.2 207.9 L246.9 224.1 L245.2 226.4 L254.9 239.6 L246.8 247.3 L234.1 236.9 L217.9 245.2 L215.1 246.0 L215.2 262.4 L204.2 263.9 L200.0 248.0 L182.1 245.2 L179.3 244.2 L169.8 257.5 L160.0 252.2 L165.9 236.9 L153.1 224.1 L151.4 221.7 L135.8 226.9 L131.0 216.8 L144.8 207.9 L142.0 190.0 L142.1 187.1 L126.4 182.1 L128.4 171.1 L144.8 172.1 L153.1 155.9 L154.8 153.6 L145.1 140.4 L153.2 132.7 L165.9 143.1 L182.1 134.8 L184.9 134.0 L184.8 117.6 L195.8 116.1 L200.0 132.0 L217.9 134.8 L220.7 135.8 L230.2 122.5 L240.0 127.8 L234.1 143.1 L246.9 155.9 L248.6 158.3 L264.2 153.1 L269.0 163.2 L255.2 172.1 Z" fill="#F7F5EF"/>
-<circle cx="200" cy="190" r="30" fill="#1B1F3B"/>
-<circle cx="200" cy="183" r="10" fill="#F7F5EF"/>
-<rect x="195" y="188" width="10" height="20" rx="3" fill="#F7F5EF"/>
-</svg>
-</div>
-<h1 class="rise d1">What is Privacy Engineering?</h1>
+<div id="progress"></div>
+<div id="viewport"><div id="stage">
+<section id="cover" class="dark cover" data-transition="fade">
+<svg aria-label="Decorative concentric rings" viewBox="0 0 440 440" style="position:absolute; right:128px; top:128px; width:440px; height:440px"><circle cx="220" cy="220" r="210" fill="none" stroke="#7FD1C7" stroke-width="3" opacity="0.35"/><circle cx="220" cy="220" r="150" fill="none" stroke="#7FD1C7" stroke-width="3" opacity="0.6"/><circle cx="220" cy="220" r="90" fill="none" stroke="#F2B544" stroke-width="4"/><circle cx="220" cy="220" r="30" fill="#F2B544"/></svg>
+<p class="eyebrow">Privacy Office</p>
+<h1>Privacy Enhancing Technologies</h1>
+<p class="sub">What privacy professionals need to know, without needing to be engineers</p>
+<p class="by">December 2026</p>
+<aside>Welcome everyone. Today is about privacy enhancing technologies, or PETs. This is not an engineering session. The goal is that by the end, you can recognize the main PETs, explain them in plain language, and know which questions to ask when a project team or vendor says they use one.</aside>
 </section>
-<section id="define" class="light" style="background:#F7F5EF" data-transition="fade">
-<div class="head">
-<h2>Law says what. Engineering makes it true.</h2>
+<section id="warm-up" class="alt dense">
+<p class="eyebrow">Warm-up · Hands up</p>
+<h2>True or false?</h2>
+<p class="hint">Raise a hand for “true.” Click to reveal each answer.</p>
+<div class="qlist">
+<div class="qrow"><p class="q">Pseudonymized data is no longer personal information.</p><div class="answer no fragment"><p class="verdict">False</p><p class="why">Whoever holds the key can re-identify it.</p></div></div>
+<div class="qrow"><p class="q">Synthetic data is automatically anonymous.</p><div class="answer no fragment"><p class="verdict">False</p><p class="why">Generators can memorize and leak real records.</p></div></div>
+<div class="qrow"><p class="q">Some PETs can protect data while it’s being used.</p><div class="answer fragment"><p class="verdict">True</p><p class="why">That’s what “encryption in use” does.</p></div></div>
 </div>
-<div class="venn">
-<div class="half">
-<p class="tag">Security asks</p>
-<h3>Can the wrong people get in?</h3>
-<p class="small">Confidentiality, integrity, availability. Encryption, authentication, patching, detection.</p>
-</div>
-<div class="mid">
-<p class="tag">Both</p>
-<h3>Safeguards</h3>
-<p class="small">Shared tools, different questions.</p>
-</div>
-<div class="half">
-<p class="tag">Privacy asks</p>
-<h3>What do the right people do with it?</h3>
-<p class="small">Purpose, consent, minimization, retention, transparency, individual rights.</p>
-</div>
-</div>
-<div class="strip">
-<p class="tag">The Canadian example everyone has on their phone</p>
-<p class="label small">Tim Hortons, 2022: the app tracked a journalist more than 2,700 times in under five months while closed, inferring home, work and travel. Collected for targeted ads, never used. No breach. Four regulators. A free doughnut in settlement.</p>
-</div>
-<p class="statement">A perfectly secured database used for a purpose nobody agreed to is a privacy failure with zero security findings.</p>
-<aside>2:30. Forty-five seconds. The definition in one line, then the Venn: security and privacy share tools but ask different questions. Tim Hortons is the Canadian proof. The joint findings from the federal, Québec, BC and Alberta commissioners (June 1, 2022) said the app asked for location permission while in use but tracked users even when closed; the Financial Post journalist who started it counted more than 2,700 location reads in less than five months, used to infer home, work and travel; the regulators found the data was collected for advertising and never used for it. The class-action settlement offered a free coffee and doughnut. Say the bottom line slowly.</aside>
+<aside>Start with a show of hands to get people engaged. Read each statement, ask for hands up for true, then click to reveal. Statement one: false. Pseudonymized data is still personal information under PIPEDA and Law 25, because the key can reverse it. Statement two: false. Synthetic data needs its own risk assessment, because the model that generates it can memorize unusual real records. Statement three: true. Techniques like homomorphic encryption and secure multi-party computation let systems work on data nobody can see. We’ll come back to all three.</aside>
 </section>
-<section id="translate" class="light2" style="background:#EDE9DD" data-transition="fade">
-<div class="head">
-<h2>Privacy engineering is the translation layer</h2>
+<section id="what-is">
+<p class="eyebrow">The basics</p>
+<h2>What is a PET?</h2>
+<div class="split">
+<div>
+<p class="big">Tools and techniques that let us get value from personal information while exposing less of it.</p>
+<p class="note">Think of PETs as data minimization, built into the technology.</p>
 </div>
-<table class="ttable">
-<tr><th style="width:30%">The law says (PIPEDA)</th><th style="width:20%">The engineer says</th><th>What it looks like in a system</th></tr>
-<tr><td class="lead">Limiting collection</td><td class="mid">Minimize</td><td>Collect an age band, not a birth date. Drop any field nobody can name a purpose for.</td></tr>
-<tr><td class="lead">Identifying purposes · Consent</td><td class="mid">Inform · Control</td><td>Purpose tags on every dataset, notices in context, settings people can actually find.</td></tr>
-<tr><td class="lead">Limiting use, disclosure, retention</td><td class="mid">Separate · Enforce</td><td>Purpose-bound access, no production data in test, a time-to-live on every record.</td></tr>
-<tr><td class="lead">Safeguards</td><td class="mid">Hide</td><td>Encryption, pseudonymous IDs, access logs, least privilege for people and AI agents.</td></tr>
-<tr><td class="lead">Accountability · Openness</td><td class="mid">Demonstrate</td><td>A data map, a PIA on file, an audit trail you could hand to a regulator tomorrow.</td></tr>
-</table>
-<aside>3:15. Sixty seconds. The insight: law and engineering use different words for the same five jobs, and most friction between privacy teams and product teams is a translation problem. Left column is PIPEDA’s fair information principles, shared by every Canadian privacy law. Middle column is Jaap-Henk Hoepman’s privacy design strategies, the engineer’s vocabulary; there are eight in total and the room will see all of them on the exercise slide. Right column is the thing you can put in a backlog: tell the analysts their requirement is written in the left column and their acceptance criteria live in the right one. Pride point if you want it: Ann Cavoukian wrote Privacy by Design as Ontario’s Information and Privacy Commissioner in the 1990s; it is now GDPR Article 25 and Québec Law 25.</aside>
+<div class="stack">
+<div class="card fragment"><p class="tag">Traditional security</p><ul><li>Keeps outsiders out.</li><li>Protects data at rest and in transit.</li></ul></div>
+<div class="card fragment"><p class="tag">PETs</p><ul><li>Limit what even authorized users, partners and models can learn.</li><li>Protect data while it’s being used.</li></ul></div>
+</div>
+</div>
+<aside>Before clicking, ask the room: how is a PET different from the security controls we already have? Take a couple of answers, then reveal. Encryption and access controls keep outsiders out. PETs go further. They limit what even authorized insiders, partners and AI models can learn about any one person. Why now: the business wants more analytics and AI, we share data across the insurance value chain, and the legal bar is rising with Québec’s anonymization regulation and Bill C-36, which is before Parliament.</aside>
 </section>
-<section id="exercise" class="dark" style="background:#1B1F3B" data-transition="push">
-<h2>You’re reviewing this feature. What’s missing?</h2>
-<div class="scene">
-<div class="card card-fit">
-<p class="statement">“Our fitness app adds a public dashboard: each user’s recent runs on a map, with start and finish points, plus weekly totals.”</p>
-</div>
-<div class="map">
-<svg aria-label="A street map: a house at the left, a dashed running route from its front door to a finish pin at the top right, a runner on the route, and an eye marked public at the bottom right" width="620" height="260" viewBox="0 0 620 260">
-<g stroke="#3B4170" stroke-width="2" fill="none"><path d="M0 60 H620 M0 130 H620 M0 200 H620 M110 0 V260 M230 0 V260 M350 0 V260 M470 0 V260"/></g>
-<g fill="none" stroke="#F7F5EF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M70 160 L90 140 L110 160 V180 H70 Z"/><path d="M85 180 V168 H95 V180"/></g>
-<path d="M146 142 C200 112 250 56 322 66 S460 112 512 94" fill="none" stroke="#8FD0D0" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
-<g fill="none" stroke="#F7F5EF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="326" cy="36" r="8"/><path d="M322 46 L312 70 L296 84 M312 70 L332 82 L342 98 M322 46 L338 54 L352 46 M322 46 L306 58 L290 50"/></g>
-<g fill="none" stroke="#F7F5EF" stroke-width="3" stroke-linecap="round"><path d="M549 205 C559 191 591 191 601 205 C591 219 559 219 549 205 Z"/><circle cx="575" cy="205" r="5"/></g>
-</svg>
-<p class="pin-text" style="left:56px;top:186px;width:70px">home</p>
-<p class="pin-text" style="left:543px;top:222px;width:80px">public</p>
-<svg class="fragment fade-out" data-fragment-index="1" aria-label="Start pin at the front door and finish pin at the end of the route" width="620" height="260" viewBox="0 0 620 260">
-<g fill="none" stroke="#8FD0D0" stroke-width="3" stroke-linejoin="round"><path d="M124 132 C116 132 110 138 110 146 C110 157 124 170 124 170 C124 170 138 157 138 146 C138 138 132 132 124 132 Z"/><circle cx="124" cy="146" r="4"/></g>
-<g fill="none" stroke="#8FD0D0" stroke-width="3" stroke-linejoin="round"><path d="M520 44 C508 44 500 53 500 64 C500 80 520 98 520 98 C520 98 540 80 540 64 C540 53 532 44 520 44 Z"/><circle cx="520" cy="64" r="6"/></g>
-</svg>
-<p class="stat fragment" data-fragment-index="1" style="left:372px;top:140px">6.2 km · 31 min</p>
-<svg class="fragment fade-out" data-fragment-index="2" aria-label="The first stretch of the route, from the front door to the edge of the private zone" width="620" height="260" viewBox="0 0 620 260">
-<path d="M96 166 C110 158 128 150 146 142" fill="none" stroke="#8FD0D0" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"/>
-</svg>
-<svg class="fragment" data-fragment-index="2" aria-label="A dashed private zone drawn around the home" width="620" height="260" viewBox="0 0 620 260">
-<circle cx="90" cy="160" r="56" fill="none" stroke="#8FD0D0" stroke-width="3" stroke-dasharray="8 7"/>
-</svg>
-<svg class="fragment" data-fragment-index="3" aria-label="A toggle switched on next to the home" width="620" height="260" viewBox="0 0 620 260">
-<g fill="none" stroke="#8FD0D0" stroke-width="3"><rect x="40" y="222" width="44" height="22" rx="11"/><circle cx="73" cy="233" r="7" fill="#8FD0D0"/></g>
-</svg>
-<p class="pin-text fragment" data-fragment-index="3" style="left:94px;top:218px;width:140px">zones on</p>
-<p class="notice fragment" data-fragment-index="4" style="left:205px;top:212px">Who sees this? You choose.</p>
-</div>
-</div>
-<div class="chips">
-<div class="chip chip-sm">Minimize</div>
-<div class="chip chip-sm">Hide</div>
-<div class="chip chip-sm">Separate</div>
-<div class="chip chip-sm">Abstract</div>
-<div class="chip chip-sm">Inform</div>
-<div class="chip chip-sm">Control</div>
-<div class="chip chip-sm">Enforce</div>
-<div class="chip chip-sm">Demonstrate</div>
-</div>
-<div class="grid4">
-<div class="tile fragment" data-fragment-index="1"><div class="tile-head"><svg aria-label="Map pin with a minus sign" width="40" height="40" viewBox="0 0 40 40"><g fill="none" stroke="#8FD0D0" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M20 4 C13 4 8 9 8 16 C8 26 20 36 20 36 C20 36 32 26 32 16 C32 9 27 4 20 4 Z"/><path d="M14 16 H26"/></g></svg><p class="tag">Minimize</p></div><p class="small">No exact start or finish points; totals are enough.</p></div>
-<div class="tile fragment" data-fragment-index="2"><div class="tile-head"><svg aria-label="A blurred zone: dashed circle around a dot" width="40" height="40" viewBox="0 0 40 40"><g fill="none" stroke="#8FD0D0" stroke-width="2.5"><circle cx="20" cy="20" r="16" stroke-dasharray="4 4"/><circle cx="20" cy="20" r="6"/></g></svg><p class="tag">Abstract</p></div><p class="small">Distance and pace, or a blurred zone, never the door.</p></div>
-<div class="tile fragment" data-fragment-index="3"><div class="tile-head"><svg aria-label="A toggle switch" width="40" height="40" viewBox="0 0 40 40"><g fill="none" stroke="#8FD0D0" stroke-width="2.5"><rect x="4" y="12" width="32" height="16" rx="8"/><circle cx="28" cy="20" r="5" fill="#8FD0D0"/></g></svg><p class="tag">Control</p></div><p class="small">Opt-in, private zones around home and work, easy exit.</p></div>
-<div class="tile fragment" data-fragment-index="4"><div class="tile-head"><svg aria-label="A speech bubble" width="40" height="40" viewBox="0 0 40 40"><g fill="none" stroke="#8FD0D0" stroke-width="2.5" stroke-linejoin="round"><path d="M8 7 H32 A4 4 0 0 1 36 11 V24 A4 4 0 0 1 32 28 H18 L10 35 V28 H8 A4 4 0 0 1 4 24 V11 A4 4 0 0 1 8 7 Z"/><path d="M12 18 H28"/></g></svg><p class="tag">Inform</p></div><p class="small">Say who sees what at the moment they switch it on.</p></div>
-</div>
-<p class="small fragment" data-fragment-index="5">This happened: in 2018 a fitness app’s heatmap revealed military bases from soldiers’ runs. Secure, not private. The threats you just found have names (linking, identifying, unawareness); the privacy threat model is called LINDDUN.</p>
-<aside>4:15. Under two minutes. Read the feature, point at the map (the route starts at the front door, and the eye says public), then point at the eight chips and let the room shout the missing strategies. Each click changes the map as well as revealing a tile: Minimize drops the start and finish pins and leaves only the weekly total; Abstract draws the private zone around the home and erases the first stretch of the route; Control flips the zones toggle on; Inform shows the notice next to the eye. Click once more for the last line. The case is Strava’s global heatmap, January 2018. The last sentence is the whole of threat modeling for today: security teams use STRIDE, privacy teams use LINDDUN from KU Leuven, and it runs on the same data-flow diagram. Anyone who wants the full seven threats can find them in the long version of this deck.</aside>
-</section>
-<section id="fines" class="dark" style="background:#1B1F3B" data-transition="fade">
-<div class="head">
-<h2>Guess the fine, then name the missing control</h2>
-</div>
-<div class="hl-list">
-<div class="hl">
-<div class="hl-date"><p class="tag">Aug 2026</p><p class="small">Dutch regulator</p></div>
-<div class="hl-body"><p class="label">Uber deactivated drivers by algorithm, with no meaningful human review</p>
-<div class="chips"><div class="chip chip-sm">€8 million</div><div class="chip chip-sm">€82 million</div><div class="chip chip-sm">€825 million</div></div></div>
-<div class="hl-tag fragment" data-fragment-index="1"><p class="tag">€825 million</p><p class="label">Missing: Control · Inform</p><p class="small">A human in the loop, and an explanation path.</p></div>
-</div>
-<div class="hl">
-<div class="hl-date"><p class="tag">Sep 2026</p><p class="small">Irish regulator</p></div>
-<div class="hl-body"><p class="label">Google’s location settings processed data without enough transparency, kept too long</p>
-<div class="chips"><div class="chip chip-sm">€4 million</div><div class="chip chip-sm">€40 million</div><div class="chip chip-sm">€403 million</div></div></div>
-<div class="hl-tag fragment" data-fragment-index="2"><p class="tag">€403 million</p><p class="label">Missing: Inform · Enforce</p><p class="small">Honest settings; retention that actually runs.</p></div>
-</div>
-<div class="hl">
-<div class="hl-date"><p class="tag">Nov 2026</p><p class="small">Irish regulator</p></div>
-<div class="hl-body"><p class="label">Tinder’s “Download My Data” quietly left some of your data out</p>
-<div class="chips"><div class="chip chip-sm">€1.1 million</div><div class="chip chip-sm">€11 million</div><div class="chip chip-sm">€110 million</div></div></div>
-<div class="hl-tag fragment" data-fragment-index="3"><p class="tag">€11 million</p><p class="label">Missing: Control · Demonstrate</p><p class="small">A rights request is a feature with completeness tests.</p></div>
-</div>
-</div>
-<aside>6:00. Seventy-five seconds; this is the energy slide. For each row, read the headline, let the room shout a number, click to reveal the fine and the missing control. Facts: the Dutch DPA, with France’s CNIL, fined Uber €825 million on August 21, 2026 for fully automated deactivations with no meaningful human involvement and poor information to drivers; it is under appeal. The Irish DPC fined Google €403 million on September 21, 2026 over Web and App Activity, Location History and related settings, citing transparency and retention failures. The DPC fined Tinder’s operator €11 million on November 13, 2026 because the Download My Data tool omitted categories or gave summaries without telling users. The lesson across all three: rights and oversight are features that need tests, not policies that need words.</aside>
-</section>
-<section id="canada" class="dark" style="background:#1B1F3B" data-transition="fade">
-<div class="head">
-<h2>This month in Canada, same pattern</h2>
-</div>
-<div class="hl-list">
-<div class="hl">
-<div class="hl-date"><p class="tag">Nov 17–20, 2026</p><p class="small">Bell Canada</p></div>
-<div class="hl-body"><h3>An “agentic” attacker steals enterprise customer data from Bell</h3><p class="small">Bell says an AI-driven threat actor reached several systems, including a circuit-ordering tool, and took enterprise customer data; reports point to a pre-production copy.</p></div>
-<div class="hl-tag fragment" data-fragment-index="1"><p class="tag">Missing</p><p class="label">Separate · Minimize</p><p class="small">Real data has no business in test. Attackers now run on autopilot.</p></div>
-</div>
-<div class="hl">
-<div class="hl-date"><p class="tag">Sep 21, 2026</p><p class="small">Privacy Commissioner of Canada</p></div>
-<div class="hl-body"><h3>Investigation opened after driver’s-licence scans stolen from an ID-check vendor</h3><p class="small">IDScan.net checks IDs for bars and restaurants. An intruder reportedly took digital scans of licences. The OPC is examining the safeguards.</p></div>
-<div class="hl-tag fragment" data-fragment-index="2"><p class="tag">Missing</p><p class="label">Minimize · Hide</p><p class="small">Verify the age; don’t keep the scan.</p></div>
-</div>
-<div class="hl">
-<div class="hl-date"><p class="tag">Nov 23, 2026</p><p class="small">Parliamentary committee</p></div>
-<div class="hl-body"><h3>Commissioner to issue guidance on “surveillance pricing”</h3><p class="small">Philippe Dufresne told MPs people should be warned when prices are personalized from their data, and that his office will set out how PIPEDA applies.</p></div>
-<div class="hl-tag fragment" data-fragment-index="3"><p class="tag">Missing</p><p class="label">Inform · Control</p><p class="small">Not knowing is a privacy threat, and now a regulator’s priority.</p></div>
-</div>
-</div>
-<aside>7:15. Sixty seconds. Same drill: read the headline, ask the room to name the missing strategy, then click. Bell: confirmed by Bell to the Globe and Mail and BleepingComputer on November 20, 2026, intrusion dated November 17; the test-copy detail is secondary reporting, so say “reports point to”. IDScan.net: OPC investigation announced September 21, 2026. Surveillance pricing: Canadian Press, November 23, 2026. If someone asks about this week: 1Password and Todoist both disclosed breaches that began with a compromised employee developer account, which is “Hide” applied to people and AI agents, not just data.</aside>
-</section>
-<section id="smells" class="light2" style="background:#EDE9DD" data-transition="fade">
-<div class="head">
-<h2>Six sentences that should make you look closer</h2>
-</div>
-<div class="grid3">
-<div class="tile tile-amber"><h3>“We’ll anonymize it later.”</h3><p class="small">Later never comes, and anonymous is a claim. Minimize now.</p></div>
-<div class="tile tile-amber"><h3>“Collect it now, we might need it.”</h3><p class="small">Data without a purpose is a liability with a storage bill.</p></div>
-<div class="tile tile-amber"><h3>“It’s only test data.”</h3><p class="small">Ask where it came from. Production copies in test are this month’s headline.</p></div>
-<div class="tile tile-amber"><h3>“The logs capture everything.”</h3><p class="small">Including the fields you promised not to keep. Scrub at the source.</p></div>
-<div class="tile tile-amber"><h3>“Nobody reads the policy anyway.”</h3><p class="small">True, which is why the control has to live in the design.</p></div>
-<div class="tile tile-amber"><h3>“The AI vendor says they don’t train on it.”</h3><p class="small">Good. Which clause says so, and who checked the default?</p></div>
-</div>
-<div class="strip">
-<p class="label">Your turn, five minutes: which of these have you heard this month, and what would the fix have been? Tick it on your bingo card.</p>
-</div>
-<aside>10:15. Thirty seconds of reading, in the voice of the colleague who says each line, then open the floor. Ask for one story per table and push each one to a fix using the eight words. This is the discussion block; let it run until about 14:30. If the room is quiet, start with the fitness dashboard from the exercise: which of the six would its team have said? (At least two.)</aside>
-</section>
-<section id="close" class="dark" style="background:#1B1F3B" data-transition="fade">
-<div class="head">
-<h2>Five habits of a privacy engineer</h2>
-</div>
-<div class="flow">
-<div class="tile" style="background:#272C55;border-color:#3B4170"><p class="flow-n">1</p><p class="label">Ask what the data does, not just where it sits</p></div>
-<div class="tile" style="background:#272C55;border-color:#3B4170"><p class="flow-n">2</p><p class="label">Treat “anonymous” as a claim to test</p></div>
-<div class="tile" style="background:#272C55;border-color:#3B4170"><p class="flow-n">3</p><p class="label">Minimize first; consent last</p></div>
-<div class="tile" style="background:#272C55;border-color:#3B4170"><p class="flow-n">4</p><p class="label">Design deletion on day one</p></div>
-<div class="tile" style="background:#272C55;border-color:#3B4170"><p class="flow-n">5</p><p class="label">Write it down: evidence is a control</p></div>
-</div>
-<p class="statement rise d2">Privacy engineering is how “no” becomes “yes, like this.”</p>
+<section id="families" class="dark" data-transition="fade">
+<p class="eyebrow">The landscape</p>
+<h2>Four families of PETs</h2>
 <div class="cards">
-<div class="card" style="background:#272C55;border-color:#3B4170"><p class="tag">Take the bingo card</p><p class="small">Six smells, one month. Tick what you hear; bring it to the next session. Full card wins lunch.</p></div>
-<div class="card" style="background:#272C55;border-color:#3B4170"><p class="tag">Read next</p><p class="small">Hoepman, Privacy Design Strategies (the Little Blue Book) · LINDDUN.org · OPC guidance on third-party providers (Sept 2026)</p></div>
-<div class="card" style="background:#272C55;border-color:#3B4170"><p class="tag">Up next</p><p class="small">“Spot the Source”: who wrote the rule, and what you build because of it · [QR to the cheat sheet]</p></div>
+<div class="card fragment"><p class="tag">Disguise the data</p><p class="what">Replace or strip out identifiers.</p><p class="members">Pseudonymization<br>Tokenization<br>De-identification<br>Anonymization</p><p class="ask">“Can we hide who this is?”</p></div>
+<div class="card fragment"><p class="tag">Add noise or fake it</p><p class="what">Blur the results, or generate look-alike data.</p><p class="members">Differential privacy<br>Synthetic data</p><p class="ask">“Can we keep the pattern but lose the person?”</p></div>
+<div class="card fragment"><p class="tag">Move the analysis</p><p class="what">Train where the data lives; share only what was learned.</p><p class="members">Federated learning<br>Federated analytics</p><p class="ask">“Can we learn without pooling the data?”</p></div>
+<div class="card fragment"><p class="tag">Compute on hidden data</p><p class="what">Work on data that stays encrypted or sealed.</p><p class="members">Homomorphic encryption<br>Multi-party computation<br>Trusted execution</p><p class="ask">“Can we use it without seeing it?”</p></div>
 </div>
-<aside>14:30. Read the five habits as five sentences, no commentary. Say the closing line once. Point at the bingo cards, name the prize, and hand over to Part 2 if it follows: “the vocabulary is done; now the news.”</aside>
+<aside>Reveal one family per click. Disguise the data: pseudonymization and tokenization swap identifiers for codes, like a coat-check ticket. It’s still personal information, so protect the key. Add noise or fake it: differential privacy is like a slightly blurred crowd photo. You can count the crowd but not pick out a face. Synthetic data is like a flight simulator with no passengers, but it can leak real outliers. Move the analysis: federated learning is a travelling teacher. Only the lesson notes go back to head office, for example insurers jointly training a fraud model without pooling claims files. Compute on hidden data: for example, two insurers spot duplicate claims without revealing customer lists. These are powerful but slower, costlier and newer.</aside>
 </section>
+<section id="deidentification" class="alt dense">
+<p class="eyebrow">Disguise the data</p>
+<h2>De-identification vs. anonymization</h2>
+<div class="scale"><span>More identifiable</span><span>Less identifiable</span></div>
+<div class="spectrum">
+<div class="step s1"><h3>Identified</h3><p>Name, policy number, address in the clear.</p></div>
+<div class="step s2"><h3>Pseudonymized</h3><p>Identifiers replaced; a key can reverse it.</p></div>
+<div class="step s3"><h3>De-identified</h3><p>Can’t identify directly; indirect risk remains.</p></div>
+<div class="step s4"><h3>Anonymized</h3><p>Irreversibly can’t identify anyone.</p></div>
 </div>
-<div id="hud">
-  <button id="bprev" title="Previous (←)">‹</button>
-  <span class="count" id="slidecount">1 / 8</span>
-  <button id="bnext" title="Next (→ or space)">›</button>
-  <span class="sep"></span>
-  <button id="bnotes" title="Speaker notes (N)"><span class="label">Notes</span></button>
-  <button id="bcount" title="Thumbs counter (C)"><span class="label">Counter</span></button>
-  <button id="btimer" title="Start or pause the timer (T); Shift+T resets"><span class="label">Timer </span><span id="timer">00:00</span></button>
-  <button id="bfull" title="Fullscreen (F)"><span class="label">Fullscreen</span></button>
-  <button id="bhelp" title="Keys (?)">?</button>
+<div class="cards">
+<div class="card fragment"><p class="tag">Law 25 (Québec)</p><ul><li>Anonymized means irreversibly no longer identifying, directly or indirectly.</li><li>The anonymization regulation (in force May 30, 2024) requires a re-identification risk analysis.</li><li>Anonymizations must be logged in a register.</li></ul></div>
+<div class="card fragment"><p class="tag">PIPEDA and federal reform</p><ul><li>PIPEDA doesn’t define anonymized data.</li><li>Information is personal if there’s a serious possibility of identifying someone.</li><li>Bill C-36 (tabled June 15, 2026) is before Parliament; watch its de-identification rules.</li></ul></div>
 </div>
-<div id="toast"></div>
-<div id="notes" class="panel"><button class="close" title="Close">×</button><h4>Speaker notes</h4><p id="notesbody"></p></div>
-<div id="counter" class="panel"><button class="close" title="Close">×</button><h4>Thumbs up in the room</h4><div class="big" id="tally">0</div><div><button id="tminus">−</button><button id="tplus">+</button><button id="treset">Reset</button></div><p>Use it on the “thumbs up” slide, or any time you want to count the room.</p></div>
-<div id="help" class="panel"><button class="close" title="Close">×</button><h4>How to drive it</h4>
-<table>
-<tr><td>→ space enter</td><td>Next step or slide (reveals click-steps first)</td></tr>
-<tr><td>← backspace</td><td>Back a step or slide</td></tr>
-<tr><td>Home / End</td><td>First / last slide</td></tr>
-<tr><td>N</td><td>Speaker notes</td></tr>
-<tr><td>C</td><td>Thumbs counter</td></tr>
-<tr><td>T / Shift+T</td><td>Start or pause the timer / reset it</td></tr>
-<tr><td>F</td><td>Fullscreen</td></tr>
-<tr><td>Swipe</td><td>Left or right on touch screens</td></tr>
-<tr><td>Click</td><td>Strategy chips (slide 4), fine guesses (slide 5), headlines (slide 6), smells (slide 7)</td></tr>
-</table></div>
+<aside>Think of identifiability as a spectrum. Pseudonymized and de-identified data still carry risk and remain personal information. Anonymization is the far end, and under Law 25 it is a demanding legal test. The information must irreversibly no longer allow the person to be identified, directly or indirectly. The Quebec anonymization regulation, in force since May 30, 2024, requires a re-identification risk analysis, and the register obligation applied from January 1, 2025. Federally, PIPEDA has no definition, and the test is whether there’s a serious possibility of identification. Bill C-36 is before Parliament, so we should watch how it treats de-identified and anonymized data.</aside>
+</section>
+<section id="quiz" class="alt dense" data-transition="fade">
+<p class="eyebrow">Your turn · Scenario quiz</p>
+<h2>Which PET fits?</h2>
+<p class="hint">Call out your answer, then click to reveal.</p>
+<div class="qlist">
+<div class="qrow"><p class="q">Test a new claims system with realistic data, but no real customer records.</p><div class="answer fragment"><p class="verdict">Synthetic data</p><p class="why">Realistic, with no real customers in it.</p></div></div>
+<div class="qrow"><p class="q">Share regional claim-frequency statistics with a reinsurer.</p><div class="answer fragment"><p class="verdict">Differential privacy</p><p class="why">Trends stay useful; individuals stay hidden.</p></div></div>
+<div class="qrow"><p class="q">Spot duplicate claims across two insurers without swapping customer lists.</p><div class="answer fragment"><p class="verdict">Multi-party computation</p><p class="why">A joint answer, without sharing inputs.</p></div></div>
+<div class="qrow"><p class="q">Let analysts study claims without seeing who the customers are.</p><div class="answer fragment"><p class="verdict">Pseudonymization</p><p class="why">Still personal info, so protect the key.</p></div></div>
+</div>
+<aside>Read each scenario and let the room call out answers before you click. More than one PET can sometimes work, and that’s a good discussion point. Scenario one: synthetic data, but ask how it was generated and tested for leakage. Scenario two: differential privacy, where someone has to set the privacy budget, trading accuracy for privacy. Scenario three: secure multi-party computation, specifically private set intersection. Scenario four: pseudonymization or tokenization, with the token vault limited to a small, logged group.</aside>
+</section>
+<section id="real-world" class="dark" style="padding:128px 128px 160px">
+<p class="eyebrow">Real-world cases · Guess the PET, then click</p>
+<h2 style="margin-bottom:40px">PETs in the real world</h2>
+<div class="cards">
+<div class="card"><p class="tag">Government · U.S.</p><h3 style="font-size:30px">U.S. Census Bureau</h3><p class="what">Publish detailed census statistics without exposing any household.</p><div class="answer fragment" style="width:auto"><p class="verdict">Differential privacy</p><p class="why">Noise added to published tables; state totals left unaltered.</p></div></div>
+<div class="card"><p class="tag">Employers · Boston</p><h3 style="font-size:30px">Boston Women’s Workforce Council</h3><p class="what">Measure the wage gap using real payroll data from many employers.</p><div class="answer fragment" style="width:auto"><p class="verdict">Multi-party computation</p><p class="why">Built by Boston University; only aggregates are revealed.</p></div></div>
+<div class="card"><p class="tag">Insurance</p><h3 style="font-size:30px">IntellectEU ClaimShare</h3><p class="what">Detect insurance fraud by comparing claims across insurers.</p><div class="answer fragment" style="width:auto"><p class="verdict">Trusted execution</p><p class="why">Intel SGX secure enclaves keep each insurer’s data sealed.</p></div></div>
+<div class="card"><p class="tag">Government · Canada</p><h3 style="font-size:30px">Statistics Canada</h3><p class="what">Share sensitive utility energy data more fully than aggregates allow.</p><div class="answer fragment" style="width:auto"><p class="verdict">Synthetic data</p><p class="why">Explored with Natural Resources Canada; still in research.</p></div></div>
+</div>
+<p style="position:absolute; left:128px; bottom:64px; width:1664px; font-size:24px; color:#C9D3E3">Sources: U.S. Census Bureau; Boston Women’s Workforce Council and Boston University; Intel newsroom; Statistics Canada Symposium 2024 proceedings.</p>
+<aside>For each case, read the organization and the problem, let the room guess the PET, then click. One: the U.S. Census Bureau used a differential privacy framework to protect 2020 Census data products. Only the state-level apportionment totals were left without noise. Two: the Boston Women’s Workforce Council partners with Boston University’s Hariri Institute to run secure multi-party computation on payroll data from employers who signed its pledge. In one cycle, that covered about 156,000 employees, roughly 14% of the Greater Boston workforce. Three, closest to home: IntellectEU built ClaimShare, an insurance fraud detection platform secured with Intel SGX confidential computing, so insurers can collaborate without exposing their data. Four, a Canadian example: Statistics Canada and Natural Resources Canada explored generating synthetic versions of utility data that could be shared in full. Statistics Canada is also studying how to assess disclosure risk in synthetic data, which reinforces our warning that synthetic data isn’t automatically anonymous.</aside>
+</section>
+<section id="ask-questions">
+<p class="eyebrow">Your toolkit</p>
+<h2>Questions to ask engineers and vendors</h2>
+<div class="cards">
+<div class="card fragment"><p class="tag">About the data</p><ul><li>What personal information goes in, and what comes out?</li><li>Who can reverse it, and how is the key protected?</li><li>Is the output still personal information, and under which law?</li></ul></div>
+<div class="card fragment"><p class="tag">About the risk</p><ul><li>Has a re-identification risk analysis been done, and by whom?</li><li>What happens if it’s combined with other data?</li><li>How much accuracy do we give up?</li></ul></div>
+<div class="card fragment"><p class="tag">About accountability</p><ul><li>Who owns the PET and its settings over time?</li><li>How is it documented in the PIA and any register?</li><li>When will we re-test it?</li></ul></div>
+</div>
+<aside>You don’t need to understand the math to evaluate a PET. You need to ask good questions. These nine cover most situations. Pay special attention to two answers: whether the output is still personal information, and whether anyone has actually tested re-identification risk. Vague answers to either are a signal to dig deeper or bring in a specialist.</aside>
+</section>
+<section id="takeaways" class="dark">
+<p class="eyebrow">Wrapping up</p>
+<h2>Key takeaways</h2>
+<div class="takeaways">
+<div class="card fragment"><p class="num">01</p><p>PETs help us use data while exposing less of it.</p></div>
+<div class="card fragment"><p class="num">02</p><p>Pseudonymized data is still personal information.</p></div>
+<div class="card fragment"><p class="num">03</p><p>Anonymization is a legal test, not just a technique.</p></div>
+<div class="card fragment"><p class="num">04</p><p>A PET reduces risk. Our legal analysis still decides compliance.</p></div>
+</div>
+<p class="qs">Questions?</p>
+<aside>Before revealing each takeaway, you can ask the room to guess it. One: PETs help us use data while exposing less of it. Two: pseudonymized data is still personal information. Three: anonymization is a legal test, especially under Law 25. Four, and most important: a PET is a safeguard we document in the PIA. Purpose, consent, transparency and accountability still apply. Close by inviting teams to bring privacy in early, at project kickoff, when PETs are cheapest to build in. Then open the floor for questions.</aside>
+</section>
+</div></div>
+<div id="notes" aria-live="polite"></div>
+<div id="bar"><button id="bPrev" aria-label="Previous">&#8592; Back</button><span id="count"></span><button id="bNext" aria-label="Next">Next &#8594;</button><button id="bNotes">Notes (N)</button><button id="bFull">Full screen (F)</button></div>
 <script>
-
 (function(){
-  const stage=document.getElementById('stage');
-  const slides=[...stage.querySelectorAll(':scope > section')];
-  const bar=document.getElementById('bar');
-  const counterEl=document.getElementById('slidecount');
-  const toast=document.getElementById('toast');
-  const notes=document.getElementById('notes');
-  const notesBody=document.getElementById('notesbody');
-  const help=document.getElementById('help');
-  const counter=document.getElementById('counter');
-  const tally=document.getElementById('tally');
-  const timerEl=document.getElementById('timer');
-  let cur=0, toastTimer=null;
-
-  function fit(){
-    const s=Math.min(innerWidth/1920, innerHeight/1080);
-    stage.style.transform='scale('+s+')';
-    stage.style.left=((innerWidth-1920*s)/2)+'px';
-    stage.style.top=((innerHeight-1080*s)/2)+'px';
-  }
-  addEventListener('resize',fit); fit();
-
-  function showToast(t){ toast.textContent=t; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>toast.classList.remove('show'),2600); }
-
-  function fragmentsOf(s){ return [...s.querySelectorAll('.fragment')].sort((a,b)=>(+a.dataset.fragmentIndex||0)-(+b.dataset.fragmentIndex||0)); }
-  function sameIndex(list,el){ const i=el.dataset.fragmentIndex; return list.filter(f=>(f.dataset.fragmentIndex||'')===(i||'')); }
-
-  function updateHud(){
-    counterEl.textContent=(cur+1)+' / '+slides.length;
-    bar.style.width=((cur+1)/slides.length*100)+'%';
-    const aside=slides[cur].querySelector('aside');
-    notesBody.textContent=aside?aside.textContent.trim():'No notes for this slide.';
-  }
-
-  function go(n,dir){
-    n=Math.max(0,Math.min(slides.length-1,n));
-    slides[cur].classList.remove('active');
-    cur=n;
-    const s=slides[cur];
-    s.classList.add('active');
-    if(dir==='fwd'){ fragmentsOf(s).forEach(f=>f.classList.remove('visible')); }
-    if(dir==='back'){ fragmentsOf(s).forEach(f=>f.classList.add('visible')); }
-    s.querySelectorAll('.rise').forEach(el=>{ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; });
-    try{ history.replaceState(null,'','#slide-'+(cur+1)); }catch(e){}
-    updateHud();
-  }
-  function next(){
-    const s=slides[cur];
-    const hidden=fragmentsOf(s).filter(f=>!f.classList.contains('visible'));
-    if(hidden.length){ sameIndex(hidden,hidden[0]).forEach(f=>f.classList.add('visible')); return; }
-    if(cur<slides.length-1) go(cur+1,'fwd');
-  }
-  function prev(){
-    const s=slides[cur];
-    const vis=fragmentsOf(s).filter(f=>f.classList.contains('visible'));
-    if(vis.length){ sameIndex(vis,vis[vis.length-1]).forEach(f=>f.classList.remove('visible')); return; }
-    if(cur>0) go(cur-1,'back');
-  }
-
-  // start slide from hash
-  const m=/slide-(\d+)/.exec(location.hash||'');
-  const start=m?Math.max(0,Math.min(slides.length-1,+m[1]-1)):0;
-  slides.forEach(s=>s.classList.remove('active'));
-  cur=start; slides[cur].classList.add('active'); updateHud();
-
-  // panels
-  function toggle(p){ const open=!p.classList.contains('open'); [notes,help,counter].forEach(x=>{ if(x!==p) x.classList.remove('open'); }); p.classList.toggle('open',open); }
-  document.querySelectorAll('.panel .close').forEach(b=>b.addEventListener('click',()=>b.closest('.panel').classList.remove('open')));
-
-  // counter
-  let n=0; function setTally(v){ n=Math.max(0,v); tally.textContent=n; }
-  document.getElementById('tplus').addEventListener('click',()=>setTally(n+1));
-  document.getElementById('tminus').addEventListener('click',()=>setTally(n-1));
-  document.getElementById('treset').addEventListener('click',()=>setTally(0));
-
-  // timer
-  let t0=null, acc=0, tick=null;
-  function fmt(ms){ const s=Math.floor(ms/1000); return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'); }
-  function render(){ timerEl.textContent=fmt(acc+(t0?Date.now()-t0:0)); }
-  function toggleTimer(){ if(t0){ acc+=Date.now()-t0; t0=null; clearInterval(tick); tick=null; } else { t0=Date.now(); tick=setInterval(render,500); } render(); }
-  function resetTimer(){ acc=0; if(t0) t0=Date.now(); render(); }
-  render();
-
-  function fullscreen(){ const el=document.documentElement; const req=el.requestFullscreen||el.webkitRequestFullscreen; if(document.fullscreenElement){ document.exitFullscreen&&document.exitFullscreen().catch(()=>{}); return; } if(req){ try{ const p=req.call(el); if(p&&p.catch) p.catch(()=>showToast('Fullscreen is not available here.')); }catch(e){ showToast('Fullscreen is not available here.'); } } }
-
-  document.getElementById('bprev').addEventListener('click',prev);
-  document.getElementById('bnext').addEventListener('click',next);
-  document.getElementById('bnotes').addEventListener('click',()=>toggle(notes));
-  document.getElementById('bcount').addEventListener('click',()=>toggle(counter));
-  document.getElementById('btimer').addEventListener('click',toggleTimer);
-  document.getElementById('bfull').addEventListener('click',fullscreen);
-  document.getElementById('bhelp').addEventListener('click',()=>toggle(help));
-
-  addEventListener('keydown',e=>{
-    if(e.target&&/INPUT|TEXTAREA/.test(e.target.tagName)) return;
-    switch(e.key){
-      case 'ArrowRight': case ' ': case 'PageDown': case 'Enter': e.preventDefault(); next(); break;
-      case 'ArrowLeft': case 'PageUp': case 'Backspace': e.preventDefault(); prev(); break;
-      case 'Home': go(0,'fwd'); break;
-      case 'End': go(slides.length-1,'back'); break;
-      case 'n': case 'N': toggle(notes); break;
-      case 'c': case 'C': toggle(counter); break;
-      case 't': if(e.shiftKey) resetTimer(); else toggleTimer(); break;
-      case 'T': resetTimer(); break;
-      case 'f': case 'F': fullscreen(); break;
-      case '?': case 'h': case 'H': toggle(help); break;
-      case 'Escape': [notes,help,counter].forEach(x=>x.classList.remove('open')); break;
-    }
-  });
-
-  // swipe
-  let sx=null, sy=null;
-  stage.addEventListener('touchstart',e=>{ const t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; },{passive:true});
-  stage.addEventListener('touchend',e=>{ if(sx===null) return; const t=e.changedTouches[0]; const dx=t.clientX-sx, dy=t.clientY-sy; sx=sy=null; if(Math.abs(dx)>60&&Math.abs(dy)<80){ dx<0?next():prev(); } },{passive:true});
-
-  // ---- slide games ----
-  // Exercise: click the strategy chips
-  (function(){
-    const s=document.getElementById('exercise'); if(!s) return;
-    const tiles=[...s.querySelectorAll('.grid4 .tile')];
-    const byTag={}; tiles.forEach(t=>{ byTag[t.querySelector('.tag').textContent.trim()]=t; });
-    const final=s.querySelector(':scope > p.fragment');
-    s.querySelectorAll('.chips .chip').forEach(c=>{
-      c.classList.add('clickable');
-      c.addEventListener('click',()=>{
-        const name=c.textContent.trim(); const t=byTag[name];
-        if(t){ t.classList.add('visible'); c.classList.add('chip-hit'); showToast(name+': yes, one of the four gaps.');
-          const idx=t.dataset.fragmentIndex; s.querySelectorAll('.fragment[data-fragment-index="'+idx+'"]').forEach(f=>f.classList.add('visible'));
-          if(tiles.every(x=>x.classList.contains('visible'))&&final) final.classList.add('visible'); }
-        else { c.classList.add('chip-miss'); showToast(name+': useful in general, but not the gap in this feature.'); }
-      });
-    });
-  })();
-
-  // Fines: click a guess
-  (function(){
-    const s=document.getElementById('fines'); if(!s) return;
-    const rows=[...s.querySelectorAll('.hl')]; let score=0;
-    const scoreEl=document.createElement('p'); scoreEl.className='score'; scoreEl.textContent='Score: 0 of '+rows.length;
-    s.querySelector('.head').appendChild(scoreEl);
-    rows.forEach(r=>{
-      const tag=r.querySelector('.hl-tag'); const answer=tag.querySelector('.tag').textContent.trim(); let done=false;
-      r.querySelectorAll('.chip').forEach(c=>{
-        c.classList.add('clickable');
-        c.addEventListener('click',()=>{
-          if(done) return; done=true;
-          const pick=c.textContent.trim();
-          if(pick===answer){ c.classList.add('chip-hit'); score++; showToast('Right: '+answer+'.'); }
-          else { c.classList.add('chip-miss'); r.querySelectorAll('.chip').forEach(x=>{ if(x.textContent.trim()===answer) x.classList.add('chip-hit'); }); showToast('Not quite. It was '+answer+'.'); }
-          tag.classList.add('visible'); scoreEl.textContent='Score: '+score+' of '+rows.length;
-        });
-      });
-    });
-  })();
-
-  // Canada: click a headline to reveal the missing strategy
-  (function(){
-    const s=document.getElementById('canada'); if(!s) return;
-    s.querySelectorAll('.hl').forEach(r=>{ r.classList.add('clickable'); r.addEventListener('click',()=>r.querySelector('.hl-tag').classList.add('visible')); });
-  })();
-
-  // Smells: tap the ones you've heard
-  (function(){
-    const s=document.getElementById('smells'); if(!s) return;
-    const tiles=[...s.querySelectorAll('.grid3 .tile')];
-    const strip=s.querySelector('.strip');
-    const count=document.createElement('p'); count.className='small'; count.textContent='Tap the ones you have heard: 0 of '+tiles.length;
-    strip.appendChild(count);
-    tiles.forEach(t=>{
-      t.classList.add('clickable');
-      const mark=document.createElement('p'); mark.className='tag heard-mark'; mark.textContent='Heard it'; t.appendChild(mark);
-      t.addEventListener('click',()=>{ t.classList.toggle('heard'); const k=tiles.filter(x=>x.classList.contains('heard')).length; count.textContent='Heard this month: '+k+' of '+tiles.length; });
-    });
-  })();
+var stage=document.getElementById('stage'),slides=[].slice.call(stage.querySelectorAll(':scope>section')),i=0,notes=document.getElementById('notes');
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';}
+function frags(n){return [].slice.call(slides[n].querySelectorAll('.fragment'));}
+function show(n,revealAll){slides.forEach(function(s,k){s.classList.toggle('active',k===n);});i=n;
+ frags(n).forEach(function(f){f.classList.toggle('visible',!!revealAll);f.classList.remove('current-fragment');});
+ document.getElementById('progress').style.width=((n+1)/slides.length*100)+'%';
+ document.getElementById('count').textContent=(n+1)+' / '+slides.length;
+ var a=slides[n].querySelector('aside');notes.innerHTML='<h4>Speaker notes · slide '+(n+1)+'</h4>'+(a?a.innerHTML:'No notes.');
+ if(history.replaceState)history.replaceState(null,'','#'+(n+1));}
+function next(){var h=frags(i).filter(function(f){return !f.classList.contains('visible');});
+ if(h.length){frags(i).forEach(function(f){f.classList.remove('current-fragment');});h[0].classList.add('visible','current-fragment');return;}
+ if(i<slides.length-1)show(i+1,false);}
+function prev(){var v=frags(i).filter(function(f){return f.classList.contains('visible');});
+ if(v.length){v[v.length-1].classList.remove('visible','current-fragment');return;}
+ if(i>0)show(i-1,true);}
+document.addEventListener('keydown',function(e){var k=e.key;
+ if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='Enter'){e.preventDefault();next();}
+ else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();prev();}
+ else if(k==='Home')show(0,false);else if(k==='End')show(slides.length-1,true);
+ else if(k==='n'||k==='N')notes.classList.toggle('on');
+ else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}});
+document.getElementById('viewport').addEventListener('click',function(e){if(e.clientX<innerWidth*0.25)prev();else next();});
+document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
+document.getElementById('bNotes').onclick=function(){notes.classList.toggle('on');};
+document.getElementById('bFull').onclick=function(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();};
+addEventListener('resize',fit);fit();
+var h=parseInt(location.hash.slice(1),10);show(h>0&&h<=slides.length?h-1:0,false);
 })();
-
 </script>
 </body>
 </html>
